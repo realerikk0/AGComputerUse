@@ -1,0 +1,28 @@
+{
+  "name": "@agcomputeruse/mcp-server",
+  "version": "0.1.0",
+  "description": "Thin Node.js/TypeScript Stdio MCP server for AGComputerUse macOS background automation",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "ag-computer-use-mcp": "./dist/index.js",
+    "ag-computer-use-policy": "./dist/policyCli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:test": "tsc -p tsconfig.test.json",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "npm run build && npm run build:test && node --test dist-test/test/*.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.8.2"
+  }
+}

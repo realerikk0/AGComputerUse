@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "ag-computer-use": {
+      "command": "__NODE_BIN__",
+      "args": [
+        "__MCP_ENTRY__"
+      ],
+      "env": {
+        "PATH": "__EXPLICIT_PATH__",
+        "AG_CU_RUNTIME_DIR": "__RUNTIME_DIR__",
+        "AG_CU_POLICY_PATH": "__POLICY_PATH__",
+        "AG_CU_SCREENSHOT_MODE": "__SCREENSHOT_MODE__"
+      }
+    }
+  }
+}

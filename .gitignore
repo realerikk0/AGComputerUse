@@ -1,0 +1,30 @@
+# macOS metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# SwiftPM / Xcode build artifacts
+daemon-swift/.build/
+daemon-swift/.swiftpm/
+*.xcodeproj/
+*.xcworkspace/
+DerivedData/
+
+# Node.js / TypeScript build artifacts
+mcp-server/node_modules/
+mcp-server/dist/
+mcp-server/dist-test/
+*.tsbuildinfo
+npm-debug.log*
+
+# Generated machine-specific plugin manifests (rendered into ~/.gemini/config/plugins/ag-computer-use)
+antigravity-plugin/mcp_config.json
+antigravity-plugin/hooks.json
+
+# Local-only design notes & environment files
+ARCHITECTURE.md
+IMPLEMENTATION_PLAN.md
+.env
+.env.*
+*.log

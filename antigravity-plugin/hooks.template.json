@@ -1,0 +1,17 @@
+{
+  "ag-computer-use-policy-guard": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "mcp_.*ag[-_]computer[-_]use_.*|call_mcp_tool",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "AG_CU_RUNTIME_DIR='__RUNTIME_DIR__' AG_CU_POLICY_PATH='__POLICY_PATH__' '__NODE_BIN__' ./scripts/pre-tool-guard.mjs",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

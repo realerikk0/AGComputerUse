@@ -1,0 +1,13 @@
+{
+  "name": "ag-computer-use",
+  "displayName": "AG Computer Use",
+  "version": "0.1.0",
+  "disabled": true,
+  "description": "macOS-native background Computer Use stack using AX-first sparse accessibility trees, on-demand single-window ScreenCaptureKit snapshots, and 3-tier SkyLight background input without stealing cursor or focus.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run health_check and list my open macOS windows with their security policy tiers",
+    "Inspect Calculator in the background using AX-first mode and compute 78 + 22 without moving my cursor",
+    "Inspect my open Notes window and summarize its visible structure without bringing it to the foreground"
+  ]
+}
