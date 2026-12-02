@@ -5,6 +5,8 @@
 [![Node.js 22+](https://img.shields.io/badge/Node.js-22%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
+**English** | [简体中文](./README.zh-CN.md)
+
 **Background, non-intrusive macOS Computer Use plugin for Google Antigravity.**
 
 AGComputerUse lets Antigravity agents inspect and operate macOS desktop apps **in the background** — without stealing your keyboard focus, bringing occluded windows to the front, or moving your mouse cursor — so you can keep working while the agent handles desktop tasks safely under your control.
@@ -90,10 +92,11 @@ Run `health_check` from Antigravity (or click the **`AG·CU`** Menu Bar icon) to
 macOS binds Accessibility and Screen Recording permissions to the app bundle's code-signing identity. [`scripts/build-daemon-app.sh`](./scripts/build-daemon-app.sh) automatically selects the best available signing identity in this order:
 
 1. Explicit `CODESIGN_IDENTITY` environment variable (if set)
-2. Any valid `Developer ID Application: ...` certificate in your Keychain
-3. Any valid `Apple Development: ...` certificate in your Keychain
-4. A local self-signed certificate named `AGComputerUse Local Signing`
-5. Ad-hoc signing (`-`) fallback
+2. Existing valid signing identity on the currently installed `AGComputerUseDaemon.app` (preserves TCC grants across rebuilds on multi-certificate machines)
+3. Any valid `Developer ID Application: ...` certificate in your Keychain
+4. Any valid `Apple Development: ...` certificate in your Keychain
+5. A local self-signed certificate named `AGComputerUse Local Signing`
+6. Ad-hoc signing (`-`) fallback
 
 > **No Apple Developer account?** Ad-hoc signing works immediately, though macOS may ask you to re-toggle TCC permissions after rebuilding the daemon. To persist permissions across rebuilds without a paid Apple Developer account, create a self-signed Code Signing certificate named **`AGComputerUse Local Signing`** in **Keychain Access → Certificate Assistant → Create a Certificate** and re-run `make build-daemon`.
 
