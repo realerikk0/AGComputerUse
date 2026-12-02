@@ -7,24 +7,19 @@
 
 **Background, non-intrusive macOS Computer Use plugin for Google Antigravity.**
 
-AGComputerUse lets Antigravity agents inspect and automate native macOS application windows **in the background** — without stealing keyboard focus, raising occluded windows, or moving your physical mouse cursor — using an Accessibility-first (AX-first) sparse UI tree, on-demand single-window ScreenCaptureKit snapshots, and a 3-tier execution engine guarded by a dual-layer security policy and a Menu Bar kill switch.
+AGComputerUse lets Antigravity agents inspect and operate macOS desktop apps **in the background** — without stealing your keyboard focus, bringing occluded windows to the front, or moving your mouse cursor — so you can keep working while the agent handles desktop tasks safely under your control.
 
 ---
 
 ## Features
 
-- **AX-First Sparse Perception:** Extracts pruned, interactive macOS Accessibility trees with ephemeral handles (`e1`, `e2`, ...) and window-local coordinates (`window_points`), including automatic `AXManualAccessibility` / `AXEnhancedUserInterface` activation for Electron & Chromium apps.
-- **On-Demand Single-Window Capture:** Uses `SCScreenshotManager.captureImage` (never a persistent `SCStream`) capped at `<=1280px` JPEG with `file` (default), `inline`, and `none` modes to avoid context bloat and `replayd` CPU spikes.
-- **3-Tier Non-Intrusive Execution:**
-  1. **Tier 1 (Semantic AX):** Direct `AXPress`, `AXConfirm`, `AXShowMenu`, `AXValue` writes with zero cursor or focus disruption.
-  2. **Tier 2 (Background Targeted Input):** Scoped SkyLight synthetic window focus + `CGEvent.postToPid` clicks, layout-aware keyboard chords, Unicode/CJK text entry, and scrolling — keeping your active app and physical cursor untouched.
-  3. **Tier 3 (Explicit Opt-In Foreground Fallback):** Only when `allow_foreground: true` is explicitly passed and approved; briefly activates the target window, dispatches HID input, and restores your previous app and cursor position.
-- **Defense-in-Depth Security Model:**
-  - **4-tier policy** (`deny` > `view_only` > `ask` > `allow`) configured in `~/.gemini/config/ag-computer-use-policy.json` (mode `0600`), failing closed on malformed JSON.
-  - **Hardcoded OS security floor** blocking Antigravity's daemon itself, macOS System Settings, Keychain, Passwords, `SecurityAgent`, `CoreAuthUI` (Touch ID prompts), `LocalAuthentication`, `tccd`, and `loginwindow`.
-  - **PreToolUse Hook + Daemon Attestation:** Enforces policy before tool execution for both eager and lazy `call_mcp_tool` invocations, backed by peer UID/argv verification and a non-blocking macOS approval panel.
-  - **Menu Bar Kill Switch (`AG·CU`):** Pause all automation or terminate the singleton daemon immediately at any time.
-- **Zero Repo Pollution:** Ships opt-in (`"disabled": true`), renders Electron-safe paths exclusively into `~/.gemini/config/plugins/ag-computer-use`, and keeps your Git checkout clean.
+- **Hands-Off Background Automation:** Inspect, click, type, press shortcuts, scroll, and manage macOS windows behind the scenes without interrupting your active window or hijacking your mouse cursor.
+- **Fast & Token-Efficient Inspection:** Understands window UI structure directly without relying on constant screenshots, and captures clean single-window snapshots only when visual grounding is actually needed — keeping conversations lean and battery/CPU usage low.
+- **Broad App, Text & Multi-Monitor Support:** Works across native macOS apps, Electron/Chromium desktop apps, and browsers, with full Unicode/CJK typing, layout-aware shortcuts, and accurate multi-monitor Retina coordinate handling.
+- **Safe Foreground Fallback (Only With Your Approval):** Starts with completely non-intrusive background interactions; if an app genuinely requires foreground focus, it asks for explicit confirmation first, performs the step briefly, and immediately restores your previous app and cursor position.
+- **Built-In App Safety Guardrails:** Ships with practical per-app permission tiers (`deny`, `view_only`, `ask`, `allow`) — system security dialogs, Touch ID prompts, and password managers are strictly protected, browsers default to read-only, terminals/IDEs prompt before writing, and everyday productivity apps work smoothly out of the box.
+- **Live Menu Bar Visibility & Kill Switch:** A lightweight **`AG·CU`** Menu Bar icon shows when automation is active, checks macOS permission status at a glance, and lets you **Pause All Automation** or **Terminate Daemon Now** at any instant.
+- **Opt-In by Default & Hassle-Free Setup:** Ships turned off until you explicitly enable it in Antigravity, with guided macOS permission setup, hot-reloading security rules, and clean one-command installation and removal.
 
 ---
 
